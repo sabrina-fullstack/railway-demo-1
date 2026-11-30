@@ -27,6 +27,13 @@ app.get('/api/tasks', (req, res) => {
   res.json(tasks)
 })
 
+app.get('/api/tasks/:id', (req, res) => {
+  const id = Number(req.params.id)
+  const task = tasks.find(t => t.id === id)
+  // étape 3 : si la tâche n'existe pas, répondre 404
+  // étape 4 : sinon, renvoyer la tâche
+})
+
 app.post('/api/tasks', (req, res) => {
   const { title } = req.body
   if (!title) return res.status(400).json({ error: 'title is required' })
