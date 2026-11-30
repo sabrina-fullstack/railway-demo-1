@@ -30,8 +30,8 @@ app.get('/api/tasks', (req, res) => {
 app.get('/api/tasks/:id', (req, res) => {
   const id = Number(req.params.id)
   const task = tasks.find(t => t.id === id)
-  // étape 3 : si la tâche n'existe pas, répondre 404
-  // étape 4 : sinon, renvoyer la tâche
+  if (!task) return res.status(404).json({ error: 'Task not found' })
+  res.json(task)
 })
 
 app.post('/api/tasks', (req, res) => {
